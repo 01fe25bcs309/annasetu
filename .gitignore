@@ -1,0 +1,14 @@
+
+node_modules/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+annasetu.db
+annasetu.db-wal
+annasetu.db-shm
+
+.DS_Store

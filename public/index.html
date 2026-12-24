@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Annasetu – Share surplus food</title>
+<meta name="description" content="Annasetu connects donors of surplus food with NGOs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Quicksand:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo" style="display:flex;align-items:center;gap:10px"><svg width="52" height="52" viewBox="-55 -55 110 112" aria-hidden="true"><path d="M0 56C-24 28-40 8-40-14A40 40 0 0 1 40-14C40 8 24 28 0 56Z" fill="#7b1e2b"/><circle cy="-14" r="27" fill="#fbe9dc"/><path d="M-18-14H18Q14 4 0 4T-18-14ZM-12-18Q0-36 12-18Z" fill="#7b1e2b"/></svg><span style="font-family:Righteous,system-ui,sans-serif;font-weight:400;font-size:30px">Anna<span style="color:#b26b00">Setu</span></span></div>
+  <select id="lang" aria-label="Language" style="width:auto;padding:7px"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>
+  <nav aria-label="Main">
+    <a href="#home" data-v="home">Dashboard</a>
+    <a href="#food" data-v="food">Available food</a>
+    <a href="#donate" data-v="donate">Donate</a>
+    <a href="#ngo" data-v="ngo">NGO login</a>
+    <a href="#track" data-v="track">Track donations</a>
+    <a href="#about" data-v="about">About</a>
+    <a href="#help" data-v="help">Help</a>
+  </nav>
+  <details id="prof"><summary aria-label="My profile" id="avatar">👤</summary><div id="prof-body" class="card"></div></details>
+</div></header>
+
+<div id="remind" class="wrap" role="status"></div>
+<main class="wrap">
+<!-- DASHBOARD -->
+<section id="v-home" hidden>
+  <div class="hero banner">
+    <div>
+    <h1>Share surplus food. Feed someone today.</h1>
+    <p>Annasetu, a “bridge of food”, connects restaurants, hostels and event teams with NGOs and community kitchens, so good food reaches people instead of the bin.</p>
+    <p class="actions"><a class="btn gold" href="#donate">Donate food</a> <a class="btn line" href="#food">Find food</a></p>
+    </div>
+    <svg class="art" viewBox="0 0 240 240" role="img" aria-label="A plate of rice, dal, curry and roti">
+      <circle cx="120" cy="120" r="115" fill="#d5dcd8"/><circle cx="120" cy="120" r="102" fill="#eef2ef"/>
+      <path d="M60 165q10-62 62-60t58 60q-60 42-120 0z" fill="#fffdf4"/>
+      <g stroke="#e4dcc0" stroke-width="3" stroke-linecap="round"><path d="M88 145l8-4M112 130l9 3M135 150l8-5M105 165l9 2M150 170l8-3"/></g>
+      <g stroke="#b9c4be" stroke-width="5"><circle cx="72" cy="80" r="30" fill="#f2b01e"/><circle cx="142" cy="58" r="30" fill="#c4532d"/></g>
+      <circle cx="184" cy="112" r="34" fill="#d99a52"/>
+      <g fill="#9c6026"><circle cx="174" cy="102" r="5"/><circle cx="195" cy="118" r="6"/><circle cx="178" cy="128" r="3"/></g>
+      <path d="M130 118q18-22 34-8-12 20-34 8z" fill="#3f8f52"/>
+    </svg>
+  </div>
+  <h2>Our impact</h2>
+  <div class="big"><b id="s-meals">0</b><span>meals delivered so far</span></div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<!-- NGO -->
+<section id="v-ngo" hidden>
+  <h2>NGO login</h2>
+  <div class="card" style="max-width:520px">
+    <p id="me" hidden><span id="me-name"></span> <button type="button" class="alt sm" id="logout">Log out</button></p>
+    <form id="login-form">
+      <label>Registered phone<input name="phone" type="tel" required></label>
+      <label>4-digit PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" required></label>
+      <button type="submit">Log in</button>
+    </form>
+  </div>
+  <h2>New here? Register once</h2>
+  <p class="lead">For NGOs, community kitchens and other groups that collect and distribute food.</p>
+  <div class="card" style="max-width:520px">
+    <form id="ngo-form">
+      <label>NGO or organisation name<input name="name" pattern=".*\S.*" required></label>
+      <label>Contact person<input name="person" pattern=".*\S.*" required></label>
+      <label>Phone<input name="phone" type="tel" required pattern="(?=(?:.*[0-9]){7})[0-9+ \-]{7,15}"></label>
+      <label>Area / address<input name="area" pattern=".*\S.*" required></label>
+      <label>People served each day<input name="people" type="number" min="1" required></label>
+      <label>Choose a 4-digit PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" required></label>
+      <button type="submit">Register NGO</button>
+    </form>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="v-about" hidden>
+  <h2>How Annasetu works</h2>
+  <ol class="how">
+    <li><b>Donor lists food</b>Register once, then post what is left over and when it must be used.</li>
+    <li><b>NGO requests it</b>A community organisation picks a listing and a pickup time.</li>
+    <li><b>Food is collected</b>The donor accepts and the NGO picks it up.</li>
+    <li><b>People are fed</b>The delivery is recorded and added to our impact.</li>
+  </ol>
+  <h2>Why it matters</h2>
+  <p class="lead">Food is thrown away while people nearby go hungry. Annasetu supports UN Sustainable Development Goal 2: Zero Hunger.</p>
+</section>
+
+<!-- HELP -->
+<section id="v-help" hidden>
+  <h2>Help</h2>
+  <div class="faq">
+    <details><summary>How do I donate food?</summary><p>Open Donate, register once (or log in), then list your food with the number of meals and a use-before time.</p></details>
+    <details><summary>How does an NGO request food?</summary><p>Open Available food, choose “Request pickup”, and set a pickup time. Log in under NGO login first; new NGOs register there once. The demo NGOs use PIN 1234 (phone 9000000003 or 9000000004).</p></details>
+    <details><summary>How do I follow a donation?</summary><p>Open Track donations. Each one shows its status and contact numbers.</p></details>
+    <details><summary>What food can be donated?</summary><p>Only fresh, safely stored food that can be eaten before its use-before time. Never donate spoiled food.</p></details>
+  </div>
+</section>
+
+<!-- AVAILABLE FOOD -->
+<section id="v-food" hidden>
+  <h2>Available food</h2>
+  <div class="filters">
+    <select id="f-type" aria-label="Filter by donor type"><option value="">All donor types</option><option>Restaurant</option><option>Hostel / Mess</option><option>Event / Wedding</option><option>Individual</option></select>
+    <input id="f-q" placeholder="Search food or area" aria-label="Search food or area" style="max-width:260px">
+  </div>
+  <div class="grid" id="list"></div>
+  <div id="reqbox" class="card" hidden style="margin-top:18px">
+    <h3 id="req-title">Request this food</h3>
+    <form id="req-form">
+      <div class="two">
+        <p id="who"></p>
+        <label>Number of meals needed<input name="meals" type="number" min="1" step="1" required></label>
+        <label>Pickup time<input name="time" type="datetime-local" required></label>
+      </div>
+      
+      <div><button type="submit">Send request</button> <button type="button" class="alt" id="req-cancel">Cancel</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="v-donate" hidden>
+  <h2>Donor login</h2>
+  <div class="card" style="max-width:520px">
+    <p id="dme" hidden><span id="dme-name"></span> <button type="button" class="alt sm" id="dlogout">Log out</button></p>
+    <form id="dlogin-form">
+      <label>Registered phone<input name="phone" type="tel" required></label>
+      <label>4-digit PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" required></label>
+      <button type="submit">Log in</button>
+    </form>
+  </div>
+  <h2>Register once, then list your food</h2>
+  <div class="two">
+    <div class="card">
+      <h3>1. Register as a donor</h3>
+      <form id="donor-form">
+        <label>Name of business or person<input name="name" pattern=".*\S.*" required></label>
+        <label>Donor type<select name="type"><option>Restaurant</option><option>Hostel / Mess</option><option>Event / Wedding</option><option>Individual</option></select></label>
+        <label>Phone<input name="phone" type="tel" required pattern="(?=(?:.*[0-9]){7})[0-9+ \-]{7,15}"></label>
+        <label>Area / address<input name="area" pattern=".*\S.*" required></label>
+        <label>Choose a 4-digit PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" required></label>
+        <button type="submit">Register donor</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>2. List surplus food</h3>
+      <form id="food-form">
+        <p id="dwho"></p>
+        <label>Food item(s)<input name="food" pattern=".*\S.*" placeholder="e.g. Veg biryani and raita" required></label>
+        <label>Approx. meals<input name="meals" type="number" min="1" max="2000" required></label>
+        <label>Use before<input name="expires" type="datetime-local" required></label>
+        <button type="submit">Post food</button>
+        <button type="button" class="alt" id="edit-cancel" hidden>Cancel edit</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK -->
+<section id="v-track" hidden>
+  <h2>Donation status</h2>
+  <p class="lead">The donor accepts a request, then the receiving NGO confirms pickup and delivery. Log in to make changes.</p>
+  <div class="filters" id="views"><button type="button" class="sm" data-f="all">All donations</button><button type="button" class="sm alt" data-f="donor">My donations</button><button type="button" class="sm alt" data-f="ngo">My requests</button></div>
+  <div class="grid" id="track-list"></div>
+  <h2>Who received what</h2>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>Food</th><th>Meals</th><th>Donor</th><th>Receiver</th></tr></thead><tbody id="record"></tbody></table></div>
+</section>
+
+<footer>Supports UN Sustainable Development Goal 2: Zero Hunger. Data is stored in the Annasetu database.</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
